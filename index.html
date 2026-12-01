@@ -9,7 +9,8 @@
     <title>Domus · Sacrum Florilegium</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./assets/styles.css?v=6">
-    <script type="module" src="./assets/app.js?v=6"></script>
+    <link rel="stylesheet" href="./assets/audio.css?v=1">
+    <script type="module" src="./assets/app.js?v=7"></script>
   </head>
   <body>
     <a class="skip-link" href="#site-grid">Skip to sites</a>
@@ -66,6 +67,49 @@
             <button id="hodie-today" type="button">Today</button>
           </div>
           <div class="saints-books">
+            <details class="saints-book" id="hodie-audio">
+              <summary>
+                <span class="saints-book-heading">
+                  <span class="saints-book-title">Audi lectiones</span>
+                  <span class="saints-book-author" id="audio-summary">Lectio · Evangelium · Propria</span>
+                </span>
+                <span class="saints-book-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="saints-book-body audio-body">
+                <div class="audio-toolbar">
+                  <span class="matins-source">Ex Missali Romano</span>
+                  <div class="matins-languages" role="group" aria-label="Mass rubrics">
+                    <button type="button" data-audio-rubrics="1954" aria-pressed="true">Pre-1955</button>
+                    <button type="button" data-audio-rubrics="1960" aria-pressed="false">1960</button>
+                  </div>
+                </div>
+                <div class="audio-toolbar">
+                  <span class="audio-label">Language</span>
+                  <div class="matins-languages" role="group" aria-label="Audio language">
+                    <button type="button" data-audio-lang="en" aria-pressed="true">English</button>
+                    <button type="button" data-audio-lang="es" aria-pressed="false">Español</button>
+                  </div>
+                </div>
+                <p class="audio-feast" id="audio-feast"></p>
+                <div class="audio-now" id="audio-now">Lectio</div>
+                <div class="audio-ref" id="audio-ref"></div>
+                <div class="audio-transport">
+                  <button type="button" id="audio-prev" aria-label="Previous reading" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM19 5v14L9 12z"/></svg></button>
+                  <button type="button" id="audio-play" class="audio-play" aria-label="Play readings" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg></button>
+                  <button type="button" id="audio-next" aria-label="Next reading" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+                  <button type="button" id="audio-stop" aria-label="Stop playback" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+                </div>
+                <progress id="audio-progress" aria-label="Reading progress" max="100" value="0"></progress>
+                <div class="audio-meta"><span id="audio-progress-label">Ready to listen</span><span id="audio-count"></span></div>
+                <div class="audio-settings">
+                  <label>Reading speed<select id="audio-rate"><option value="0.8">0.8× · Slow</option><option value="0.9" selected>0.9× · Measured</option><option value="1">1.0× · Normal</option><option value="1.2">1.2× · Fast</option></select></label>
+                  <label>Voice<select id="audio-voice"><option value="">Device default</option></select></label>
+                </div>
+                <div id="audio-queue" class="audio-queue"></div>
+                <p class="matins-status audio-status" id="audio-status" role="status">Open to load the appointed readings.</p>
+                <a id="audio-propria-link" class="saints-book-link matins-external" href="https://propria.sacrumflorilegium.com/" target="_blank" rel="noopener noreferrer">Open readings in Propria ↗</a>
+              </div>
+            </details>
             <details class="saints-book" id="hodie-matins" open>
               <summary>
                 <span class="saints-book-heading">

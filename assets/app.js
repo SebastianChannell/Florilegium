@@ -1,3 +1,5 @@
+import { updateAudioDate } from "./audio.js?v=1";
+
 const MONTHS = [
   ["January", "Jan", 31], ["February", "Feb", 28], ["March", "Mar", 31],
   ["April", "Apr", 30], ["May", "May", 31], ["June", "Jun", 30],
@@ -200,6 +202,7 @@ function updateHodie() {
     new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(date);
   requiredElement("hodie-date-label").textContent = display;
   requiredElement("hodie-date-picker").value = selectedIsoDate();
+  updateAudioDate(selectedIsoDate());
   updateMatinsLink();
   renderSaintReaders();
   matinsReadings = null;
