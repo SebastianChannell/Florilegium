@@ -37,7 +37,9 @@
 .prayer-reader .prayer-content .prayer-title{font-size:1.4rem;color:#b381ef;margin:.35rem 0 1.1rem}
 .prayer-reader .prayer-content .prayer-heading{font-size:1.12rem;color:#b381ef;margin:1.6rem 0 .7rem}
 .prayer-reader .prayer-content .prayer-paragraph{margin:.5rem 0 1rem}
-.prayer-reader .prayer-content .prayer-note,.prayer-reader .prayer-content .prayer-note-inline{color:var(--muted);font:italic .9rem/1.5 var(--serif)}
+.prayer-reader .prayer-content .prayer-note,.prayer-reader .prayer-content .prayer-note-inline{color:#808080;font:italic .9rem/1.5 var(--serif)}
+.prayer-reader .prayer-content .prayer-note{margin:.8rem 0 1.15rem;padding-inline-start:.65rem;border-inline-start:1px solid #383838}
+.prayer-reader .prayer-content .prayer-historical{margin:1.4rem 0 .2rem;padding-inline-start:0;border-inline-start:0}
 .prayer-reader .prayer-content .prayer-versicle{color:#b381ef}
 .prayer-reader .prayer-content .prayer-parallel{font-size:clamp(1.02rem,3.8vw,1.18rem);line-height:1.72;column-gap:.9rem;margin:.8rem 0}
 .prayer-reader .prayer-content .prayer-parallel .prayer-paragraph{margin:0 0 .8rem}
