@@ -2,16 +2,26 @@ const root = "https://assets.sacrumflorilegium.com/domus/";
 const sections = document.querySelectorAll("[data-prayer-file]");
 const historicalNotice = "Historical indulgence notices are reproduced as printed in the 1911 edition and are not a statement of present indulgence law.";
 
+function appendPrayerText(el, text) {
+  for (const part of text.split(/(✠)/g)) {
+    if (part === "✠") {
+      const cross = document.createElement("span");
+      cross.className = "prayer-cross";
+      cross.textContent = part;
+      el.append(cross);
+    } else if (part) el.append(document.createTextNode(part));
+  }
+}
 function node(tag, cls, text) {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
-  if (text !== undefined) el.textContent = text;
+  if (text !== undefined) appendPrayerText(el, text);
   return el;
 }
 function inline(el, text) {
   text.split(/(\*[^*\n]+\*)/g).forEach(part => {
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) el.append(node("em", "prayer-note-inline", part.slice(1,-1)));
-    else el.append(document.createTextNode(part));
+    else appendPrayerText(el, part);
   });
 }
 function paragraph(text) {

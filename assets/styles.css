@@ -100,7 +100,7 @@ main { flex: 1 0 auto; }
 .matins-lesson-text { margin: 0; color: var(--text); font: 1rem/1.7 var(--serif); white-space: pre-line; overflow-wrap: anywhere; }
 .matins-external { display: block; padding: .85rem .2rem .25rem; text-align: center; }
 .site-footer { display: flex; align-items: center; flex: 0 0 auto; gap: .55rem; margin-top: 1.25rem; padding: 1rem 0 2rem; color: var(--faint); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
-.site-footer span:first-child { color: var(--accent); font-size: .8rem; }
+.site-footer span:first-child { color: var(--rubric); font-size: .8rem; }
 .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 100; padding: .6rem .8rem; border-radius: .25rem; background: var(--accent); color: white; font-size: .8rem; transform: translateY(-180%); }
 .skip-link:focus { transform: translateY(0); }
 .wordmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -145,8 +145,17 @@ main { flex: 1 0 auto; }
 .florilegium-menu[open] > summary {
   border-color: #8451cf;
   background: #121010;
-  color: #ece9e5;
+  color: #9d9791;
 }
+/* On touch devices, a tap must not leave the closed Sites button in its hover state. */
+@media (hover: none) {
+  .florilegium-menu:not([open]) > summary:hover {
+    border-color: #292424;
+    background: #0d0b0b;
+    color: #9d9791;
+  }
+}
+.prayer-content .prayer-cross { color: var(--rubric); }
 .florilegium-menu > summary:focus-visible,
 .florilegium-menu nav a:focus-visible {
   outline: 2px solid #8451cf;
