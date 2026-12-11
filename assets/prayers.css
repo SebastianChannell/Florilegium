@@ -12,3 +12,35 @@
 .prayer-content .prayer-versicle{color:var(--accent);font-weight:600}
 .prayer-content .prayer-divider{border:0;border-top:1px solid var(--line);margin:1rem 0}
 @media(max-width:30rem){.prayer-content .prayer-parallel{column-gap:.65rem;font-size:.9rem;line-height:1.55}.prayer-content{font-size:1rem}}
+
+/* Daily prayer links: deliberately distinct from expandable reading panels. */
+.domus-prayers{gap:.5rem;margin:0 0 2rem;padding:0 0 1.6rem;border-bottom:1px solid var(--line)}
+.domus-prayers-label{margin:0 0 .25rem;color:var(--muted);font:400 .78rem/1.4 var(--serif);letter-spacing:.09em;text-transform:uppercase}
+.prayer-nav-link{display:flex;align-items:center;gap:.85rem;min-height:3.75rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.25rem;background:var(--surface);text-decoration:none;color:var(--text)}
+.prayer-nav-link:hover,.prayer-nav-link:active{border-color:var(--accent);background:var(--surface-hover)}
+.prayer-nav-link:focus-visible,.prayer-back:focus-visible,.prayer-retry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.prayer-nav-icon{width:1.35rem;height:1.35rem;color:#b381ef;flex:none}
+.prayer-nav-label{display:flex;flex:1;min-width:0;flex-direction:column;gap:.12rem;font:400 1.08rem/1.3 var(--serif)}
+.prayer-nav-label small{color:var(--muted);font:400 .75rem/1.4 var(--sans)}
+.prayer-nav-chevron{width:.45rem;height:.45rem;border-top:1px solid #c7a2f3;border-right:1px solid #c7a2f3;transform:rotate(45deg);margin-right:.25rem;flex:none}
+
+/* Match Orarium's reader measure and generous unboxed reading space. */
+.prayer-page .site-shell{padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+.prayer-page-header{padding:.55rem 0 1.25rem}
+.prayer-back{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .6rem;margin-left:-.6rem;color:var(--muted);font-size:.82rem;text-decoration:none;border-radius:.25rem}
+.prayer-back:hover{color:var(--text)}
+.prayer-reader{min-width:0;padding:0;border:0;background:transparent}
+.prayer-reader-header{text-align:center;margin:0 0 1.8rem}
+.prayer-reader-header h1{margin:0;color:#b381ef;font:400 clamp(1.55rem,6vw,2.1rem)/1.15 var(--serif);letter-spacing:-.015em}
+.prayer-reader-source{margin:.6rem 0 0;color:var(--muted);font:italic .85rem/1.5 var(--serif)}
+.prayer-reader .prayer-content{font-size:clamp(1.15rem,4.5vw,1.3rem);line-height:1.75;overflow-wrap:break-word}
+.prayer-reader .prayer-content .prayer-title{font-size:1.4rem;color:#b381ef;margin:.35rem 0 1.1rem}
+.prayer-reader .prayer-content .prayer-heading{font-size:1.12rem;color:#b381ef;margin:1.6rem 0 .7rem}
+.prayer-reader .prayer-content .prayer-paragraph{margin:.5rem 0 1rem}
+.prayer-reader .prayer-content .prayer-note,.prayer-reader .prayer-content .prayer-note-inline{color:var(--muted);font:italic .9rem/1.5 var(--serif)}
+.prayer-reader .prayer-content .prayer-versicle{color:#b381ef}
+.prayer-reader .prayer-content .prayer-parallel{font-size:clamp(1.02rem,3.8vw,1.18rem);line-height:1.72;column-gap:.9rem;margin:.8rem 0}
+.prayer-reader .prayer-content .prayer-parallel .prayer-paragraph{margin:0 0 .8rem}
+.prayer-page .site-footer{justify-content:center}
+.prayer-retry{min-height:2.75rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:.25rem;background:var(--surface);color:var(--text);cursor:pointer}
+@media(max-width:30rem){.prayer-reader .prayer-content .prayer-parallel{column-gap:.65rem}}

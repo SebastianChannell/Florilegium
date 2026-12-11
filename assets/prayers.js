@@ -1,5 +1,5 @@
 const root = "https://assets.sacrumflorilegium.com/domus/";
-const sections = document.querySelectorAll("details[data-prayer-file]");
+const sections = document.querySelectorAll("[data-prayer-file]");
 const historicalNotice = "Historical indulgence notices are reproduced as printed in the 1911 edition and are not a statement of present indulgence law.";
 
 function node(tag, cls, text) {
@@ -91,10 +91,17 @@ for(const section of sections) {
       body.replaceChildren(content,node("p","prayer-note prayer-historical",historicalNotice));
     }catch(error){
       if(current!==request)return;
-      if(!body.querySelector(".prayer-paragraph"))body.replaceChildren(node("p","prayer-note","The prayer file could not be loaded. Close and reopen this section to retry."));
+      if(!body.querySelector(".prayer-paragraph")){
+        const retry=node("button","prayer-retry","Try again");
+        retry.type="button";
+        retry.addEventListener("click",()=>void load());
+        body.replaceChildren(node("p","prayer-note","The prayer file could not be loaded. Please try again."),retry);
+      }
       console.warn("Domus prayer file:",error);
     }finally{if(current===request)body.removeAttribute("aria-busy");}
   }
-  section.addEventListener("toggle",()=>{if(section.open)void load();});
-  if(section.open)void load();
+  if(section.tagName==="DETAILS"){
+    section.addEventListener("toggle",()=>{if(section.open)void load();});
+    if(section.open)void load();
+  }else void load();
 }
