@@ -89,16 +89,71 @@ async function render(text, depth=0) {
   }
   return frag;
 }
+const bookKey = "domus.prayerBook";
+const selector = node("select", "prayer-book");
+selector.setAttribute("aria-label", "Prayer book");
+selector.append(new Option("With God", "lasance"), new Option("The Liturgical Year", "gueranger"));
+document.querySelector(".domus-prayers-label, .prayer-reader-header h1")?.after(selector);
+
+function restoreBook() {
+  try {
+    selector.value = localStorage.getItem(bookKey) === "gueranger" ? "gueranger" : "lasance";
+  } catch { /* The selection still works on this page in private browsing. */ }
+}
+restoreBook();
+selector.addEventListener("change", () => {
+  try { localStorage.setItem(bookKey, selector.value); } catch {}
+});
+function syncBook() {
+  const previous = selector.value;
+  restoreBook();
+  if (selector.value !== previous) selector.dispatchEvent(new Event("bookchange"));
+}
+window.addEventListener("storage", syncBook);
+window.addEventListener("pageshow", event => { if (event.persisted) syncBook(); });
+
+function prayerDate() {
+  const chosen = new URLSearchParams(location.search).get("date");
+  const today = new Date();
+  return /^\d{4}-\d{2}-\d{2}$/.test(chosen) ? chosen :
+    [today.getFullYear(), today.getMonth()+1, today.getDate()].map(n => String(n).padStart(2,"0")).join("-");
+}
+
 for(const section of sections) {
+  const source = section.querySelector(".prayer-reader-source");
+  const originalSource = source.textContent;
+  const hour = section.dataset.prayerFile === "matutinae.md" ? "morning" : "evening";
   const body=section.querySelector(".prayer-content");
   let request=0;
   async function load(){
     const current=++request;
     body.setAttribute("aria-busy","true");
     try{
-      const content=await render(await getText(section.dataset.prayerFile));
+      const year = selector.value === "gueranger";
+      const date = prayerDate();
+      source.textContent = year ? "The Liturgical Year · Dom Guéranger · Vol. I · " + date : originalSource;
+      body.replaceChildren(node("p","prayer-note","Loading prayers…"));
+      let text;
+      if (year) {
+        const { adventDay, adventText } = await import("./advent.mjs?v=1");
+        const day = adventDay(date);
+        if (!day) {
+          if (current === request) body.replaceChildren(node("p", "prayer-note",
+            "Only Advent is available in Volume I. Choose an Advent date on Domus or select With God above."));
+          return;
+        }
+        text = await adventText(hour, day);
+      } else {
+        text = await getText(section.dataset.prayerFile);
+      }
+      const content = await render(text);
       if(current!==request)return;
-      body.replaceChildren(content,node("p","prayer-note prayer-historical",historicalNotice));
+      body.replaceChildren(content);
+      if (!year || hour === "evening") {
+        body.append(node("p","prayer-note prayer-historical", year
+          ? "The indulgence notices are reproduced from Volume I as historical texts."
+          : historicalNotice));
+      }
     }catch(error){
       if(current!==request)return;
       if(!body.querySelector(".prayer-paragraph")){
@@ -110,6 +165,8 @@ for(const section of sections) {
       console.warn("Domus prayer file:",error);
     }finally{if(current===request)body.removeAttribute("aria-busy");}
   }
+  selector.addEventListener("change", load);
+  selector.addEventListener("bookchange", load);
   if(section.tagName==="DETAILS"){
     section.addEventListener("toggle",()=>{if(section.open)void load();});
     if(section.open)void load();

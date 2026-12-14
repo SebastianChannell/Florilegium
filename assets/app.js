@@ -202,6 +202,9 @@ function updateHodie() {
     new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(date);
   requiredElement("hodie-date-label").textContent = display;
   requiredElement("hodie-date-picker").value = selectedIsoDate();
+  for (const link of document.querySelectorAll(".prayer-nav-link")) {
+    link.search = selectedIsoDate() === isoDate(today) ? "" : "?date=" + selectedIsoDate();
+  }
   updateAudioDate(selectedIsoDate());
   updateMatinsLink();
   renderSaintReaders();

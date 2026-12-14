@@ -46,3 +46,8 @@
 .prayer-page .site-footer{justify-content:center}
 .prayer-retry{min-height:2.75rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:.25rem;background:var(--surface);color:var(--text);cursor:pointer}
 @media(max-width:30rem){.prayer-reader .prayer-content .prayer-parallel{column-gap:.65rem}}
+
+.prayer-book{display:block;margin:.3rem auto .7rem;padding:.45rem .75rem;min-height:2.75rem;max-width:100%;font:400 1rem var(--serif);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:.25rem}
+.prayer-book:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.domus-prayers .prayer-book{margin:0 0 .25rem}
+.prayer-reader .prayer-content .prayer-parallel{overflow-wrap:anywhere}
