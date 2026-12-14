@@ -131,18 +131,20 @@ for(const section of sections) {
     try{
       const year = selector.value === "gueranger";
       const date = prayerDate();
-      source.textContent = year ? "The Liturgical Year · Dom Guéranger · Vol. I · " + date : originalSource;
+      source.textContent = year ? "The Liturgical Year · Dom Guéranger · " + date : originalSource;
       body.replaceChildren(node("p","prayer-note","Loading prayers…"));
       let text;
       if (year) {
-        const { adventDay, adventText } = await import("./advent.mjs?v=1");
-        const day = adventDay(date);
+        const { prayerDay, prayerText } = await import("./liturgical-year.mjs?v=1");
+        if (current !== request) return;
+        const day = prayerDay(date);
         if (!day) {
           if (current === request) body.replaceChildren(node("p", "prayer-note",
-            "Only Advent is available in Volume I. Choose an Advent date on Domus or select With God above."));
+            "Volumes I and II cover Advent through January 5. Choose a date in that period on Domus or select With God above."));
           return;
         }
-        text = await adventText(hour, day);
+        source.textContent = "The Liturgical Year · Dom Guéranger · Vol. " + day.volume + " · " + date;
+        text = await prayerText(hour, day);
       } else {
         text = await getText(section.dataset.prayerFile);
       }
@@ -151,7 +153,7 @@ for(const section of sections) {
       body.replaceChildren(content);
       if (!year || hour === "evening") {
         body.append(node("p","prayer-note prayer-historical", year
-          ? "The indulgence notices are reproduced from Volume I as historical texts."
+          ? "The indulgence notices are reproduced as historical texts."
           : historicalNotice));
       }
     }catch(error){
