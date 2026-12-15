@@ -81,7 +81,7 @@ I confess to Almighty God, to blessed Mary ever Virgin, to blessed Michael the A
 
 ## Act of Contrition.
 
-O my God, I am exceedingly grieved for having offended thee, and with my whole heart I repent for the sins I have committed: I hate and abhor them above every other evil, not only because, by sinning, I have lost Heaven and deserved Hell, but still more because I have offended thee, O infinite Goodness, who art worthy to be loved above all things. I most firmly resolve, by the assistance of thy grace, never more to offend thee for the time to come, and to avoid those occasions which might lead me into sin.
+O my God, I am exceedingly grieved for having offended thee, and with my whole heart I repent for the sins I have committed: I hate and abhor them above every other evil, not only because, by sinning, I have lost Heaven and deserve Hell, but still more because I have offended thee, O infinite Goodness, who art worthy to be loved above all things. I most firmly resolve, by the assistance of thy grace, never more to offend thee for the time to come, and to avoid those occasions which might lead me into sin.
 
 > You may then add the Acts of Faith, Hope, and Charity, to the recitation of which Pope Benedict 14 has granted an indulgence of seven years and seven quarantines for each time.
 
@@ -489,7 +489,7 @@ From the depths I have cried to thee, O Lord; Lord, hear my voice.
 
 Let thine ears be attentive to the voice of my supplication.
 
-If thou wilt observe iniquities, O Lord, who shall endure it?
+If thou wilt observe iniquities, O Lord, Lord, who shall endure it?
 
 For with thee there is merciful forgiveness; and by reason of thy law I have waited for thee, O Lord.
 
@@ -521,6 +521,8 @@ Let us pray.
 
 O God, the Creator and Redeemer of all the faithful, give to the souls of thy servants departed the remission of their sins: that through the help of pious supplications, they may obtain the pardon they have always desired. Who livest and reignest for ever and ever. Amen.
 :::
+
+> Editorial note · Page 48 prints “cunctorem” for “cunctorum” in the prayer for the departed.
 
 > Here make a special memento of such of the Faithful departed as have a particular claim upon your charity; after which, ask of God to give you his assistance, whereby you may pass the night free from danger. Say, then, still keeping to the words of the Church:
 

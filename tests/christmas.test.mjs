@@ -15,7 +15,7 @@ for (let y = 2000; y < 2400; y++) {
   }
   assert.equal(holyName, 1);
   assert.equal(prayerDay(y+"-12-24").week, 4);
-  assert.equal(prayerDay(y+"-01-06"),null);
+  assert.equal(prayerDay(y+"-01-06").volume,"III");
 }
 assert.match(prayerDay("2027-01-03").commemoration,/St. John.*Holy Name/);
 assert.match(prayerDay("2024-01-02").commemoration,/Stephen.*Holy Name/);

@@ -1,3 +1,4 @@
+import { epiphanyDay } from "./epiphany.mjs?v=1";
 import { adventDay, adventText } from "./advent.mjs?v=1";
 
 // Vol. II, contents vi and pp. 34–50. Its final entry is the Vigil.
@@ -21,7 +22,8 @@ export function prayerDay(iso) {
     };
     return { volume: "II", commemoration: saints[day] || "" };
   }
-  if (month !== 1 || day > 5) return null;
+  if ((month === 1 && day >= 6) || (month === 2 && day <= 2)) return epiphanyDay(date);
+  if (month !== 1) return null;
   const entries = [
     "", "The Circumcision of Our Lord (p. 409)",
     "Octave of St. Stephen (p. 434)",
@@ -39,9 +41,21 @@ export function prayerDay(iso) {
 
 export async function prayerText(hour, day) {
   if (day.volume === "I") return adventText(hour, day);
-  const url = new URL("../prayers/christmas/" + hour + ".md", import.meta.url);
+  // Volumes II and III share Chapter IV, pp. 34–50.
+  let text = await christmasFile(hour, ":::parallel");
+  text = text.replace("{{commemoration}}", day.commemoration
+    ? "> Volume " + day.volume + " · " + day.commemoration + "." : "");
+  if (day.notes?.length) text = "> " + day.notes.join(" ") + "\n\n" + text;
+  if (day.concludingPrayer && hour === "evening") {
+    text += "\n\n" + await christmasFile("conclusion", "## Concluding Prayer.");
+  }
+  return text;
+}
+
+async function christmasFile(name, marker) {
+  const url = new URL("../prayers/christmas/" + name + ".md?v=2", import.meta.url);
   const response = await fetch(url);
   const text = await response.text();
-  if (!response.ok || !text.includes(":::parallel")) throw new Error("Missing Christmas text");
-  return text.replace("{{commemoration}}", day.commemoration ? "> Volume II · " + day.commemoration + "." : "");
+  if (!response.ok || !text.includes(marker)) throw new Error("Missing Christmas text");
+  return text;
 }
