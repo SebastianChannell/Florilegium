@@ -59,16 +59,7 @@ export function penitentialDay(date, hour) {
   const lent = offset >= 21 || vigil;
   const notes = [];
   const key = date.toISOString().slice(5, 10);
-  const leap = new Date(Date.UTC(year, 1, 29)).getUTCMonth() === 1;
-  const matthias = leap && (key === "02-24" || key === "02-25");
-  const saint = matthias ? (key === "02-25" ? saints["02-24"] : null) : saints[key];
-  // Saturday's fixed reading remains in IV even after First Vespers.
-  const page = saint?.[offset >= 21 ? 2 : 1];
-  let commemoration = page ? saint[0] + " (p. " + page + ")" : "";
-  if (key === (leap ? "02-28" : "02-27")) {
-    commemoration = "The 1954 calendar gives St. Gabriel of Our Lady of Sorrows. Guéranger has no separate entry today";
-  }
-  if (differences[key]) commemoration += (commemoration ? ". " : "") + differences[key];
+  const { commemoration, matthias } = saintReading(date, offset >= 21);
   if (matthias) notes.push("In leap years Guéranger keeps St. Matthias on February 25 (IV, p. 323 and V, p. 445).");
   if (key === "02-03" && offset >= 1 && offset % 7 === 1) {
     notes.push("The Purification was deferred from yesterday to today (III, pp. 532, 569).");
@@ -85,4 +76,21 @@ export function penitentialDay(date, hour) {
     psalm: lent ? null : psalms[date.getUTCDay()],
     closingSequence: vigil
   };
+}
+
+// VI, preface iv, refers Passion Week back to the Proper in V.
+export function saintReading(date, useLent) {
+  const year = date.getUTCFullYear();
+  const key = date.toISOString().slice(5, 10);
+  const leap = new Date(Date.UTC(year, 1, 29)).getUTCMonth() === 1;
+  const matthias = leap && (key === "02-24" || key === "02-25");
+  const saint = matthias ? (key === "02-25" ? saints["02-24"] : null) : saints[key];
+  // Saturday's fixed reading remains in IV even after First Vespers.
+  const page = saint?.[useLent ? 2 : 1];
+  let commemoration = page ? saint[0] + " (p. " + page + ")" : "";
+  if (key === (leap ? "02-28" : "02-27")) {
+    commemoration = "The 1954 calendar gives St. Gabriel of Our Lady of Sorrows. Guéranger has no separate entry today";
+  }
+  if (differences[key]) commemoration += (commemoration ? ". " : "") + differences[key];
+  return { commemoration, matthias };
 }

@@ -13,6 +13,11 @@ for (let y = 2000; y < 2400; y++) {
   for (let i = 3; i <= 71; i++) {
     const date = new Date(Date.UTC(y,1,i));
     const am = prayerDay(iso(date),"morning"), pm = prayerDay(iso(date),"evening");
+    if (["VI","VII"].includes(am?.volume)) {
+      assert.equal(pm.volume,am.volume);
+      assert.ok(last);
+      continue;
+    }
     if (!am) {
       assert.equal(pm,null);
       assert.ok(last);
@@ -44,7 +49,7 @@ for (let y = 2000; y < 2400; y++) {
 for (const [start, end] of [["2026-02-22","2026-03-21"],["2027-02-14","2027-03-13"],["2038-03-14","2038-04-10"],["2285-02-08","2285-03-07"]]) {
   assert.equal(prayerDay(start).volume,"V");
   assert.equal(prayerDay(end).volume,"V");
-  assert.equal(prayerDay(iso(new Date(Date.parse(end)+86400000))),null);
+  assert.equal(prayerDay(iso(new Date(Date.parse(end)+86400000))).volume,"VI");
 }
 assert.match(prayerDay("2042-02-03").notes.join(" "),/deferred/);
 assert.match(prayerDay("2038-02-03").notes.join(" "),/yet to begin/);
