@@ -26,7 +26,7 @@ for (let year = 2000; year < 2400; year++) {
   }
   assert.equal(family, 1);
   assert.equal(names, 1);
-  assert.equal(prayerDay(year + "-02-03"), null);
+  assert.equal(prayerDay(year + "-02-03").volume, "IV");
 }
 assert.match(prayerDay("2008-01-20").notes.join(" "), /Septuagesima takes precedence/);
 assert.match(prayerDay("2027-01-17").notes.join(" "), /Most Holy Name/);

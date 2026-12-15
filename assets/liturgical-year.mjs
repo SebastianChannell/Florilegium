@@ -1,9 +1,10 @@
-import { epiphanyDay } from "./epiphany.mjs?v=1";
+import { penitentialDay } from "./lent.mjs?v=1";
+import { epiphanyDay } from "./epiphany.mjs?v=2";
 import { adventDay, adventText } from "./advent.mjs?v=1";
 
 // Vol. II, contents vi and pp. 34–50. Its final entry is the Vigil.
 // Chapter IV assigns fixed prayers even when the Office differs.
-export function prayerDay(iso) {
+export function prayerDay(iso, hour = "morning") {
   const date = new Date(iso + "T00:00:00Z");
   if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== iso) return null;
   const advent = adventDay(iso);
@@ -23,6 +24,7 @@ export function prayerDay(iso) {
     return { volume: "II", commemoration: saints[day] || "" };
   }
   if ((month === 1 && day >= 6) || (month === 2 && day <= 2)) return epiphanyDay(date);
+  if (month >= 2 && month <= 4) return penitentialDay(date, hour);
   if (month !== 1) return null;
   const entries = [
     "", "The Circumcision of Our Lord (p. 409)",
@@ -42,20 +44,28 @@ export function prayerDay(iso) {
 export async function prayerText(hour, day) {
   if (day.volume === "I") return adventText(hour, day);
   // Volumes II and III share Chapter IV, pp. 34–50.
-  let text = await christmasFile(hour, ":::parallel");
+  const folder = day.volume === "IV" ? "septuagesima" : day.volume === "V" ? "lent" : "christmas";
+  let text = await prayerFile(folder, hour, ":::parallel");
+  if (day.psalm && hour === "morning") {
+    const psalm = await prayerFile(folder, "psalm-" + day.psalm, "## Psalm " + day.psalm + ".");
+    text = text.replace("{{penitential-psalm}}", psalm.trim());
+  }
   text = text.replace("{{commemoration}}", day.commemoration
-    ? "> Volume " + day.volume + " · " + day.commemoration + "." : "");
+    ? "> Volume " + (day.readingVolume || day.volume) + " · " + day.commemoration + "." : "");
   if (day.notes?.length) text = "> " + day.notes.join(" ") + "\n\n" + text;
   if (day.concludingPrayer && hour === "evening") {
-    text += "\n\n" + await christmasFile("conclusion", "## Concluding Prayer.");
+    text += "\n\n" + await prayerFile("christmas", "conclusion", "## Concluding Prayer.");
+  }
+  if (day.closingSequence && hour === "evening") {
+    text += "\n\n" + await prayerFile("septuagesima", "conclusion", "## Concluding Prayer for the Season.");
   }
   return text;
 }
 
-async function christmasFile(name, marker) {
-  const url = new URL("../prayers/christmas/" + name + ".md?v=2", import.meta.url);
+async function prayerFile(folder, name, marker) {
+  const url = new URL("../prayers/" + folder + "/" + name + ".md?v=2", import.meta.url);
   const response = await fetch(url);
   const text = await response.text();
-  if (!response.ok || !text.includes(marker)) throw new Error("Missing Christmas text");
+  if (!response.ok || !text.includes(marker)) throw new Error("Missing prayer text");
   return text;
 }

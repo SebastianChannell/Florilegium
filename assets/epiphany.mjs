@@ -30,7 +30,7 @@ const january = {
 };
 
 // Gregorian computus (Meeus/Jones/Butcher), UTC like prayerDay.
-function septuagesima(year) {
+export function septuagesima(year) {
   const a = year % 19, b = Math.floor(year / 100), c = year % 100;
   const d = Math.floor(b / 4), e = b % 4;
   const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
