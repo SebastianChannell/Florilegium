@@ -135,12 +135,12 @@ for(const section of sections) {
       body.replaceChildren(node("p","prayer-note","Loading prayers…"));
       let text;
       if (year) {
-        const { prayerDay, prayerText } = await import("./liturgical-year.mjs?v=5");
+        const { prayerDay, prayerText } = await import("./liturgical-year.mjs?v=6");
         if (current !== request) return;
         const day = prayerDay(date, hour);
         if (!day) {
           if (current === request) body.replaceChildren(node("p", "prayer-note",
-            "Volumes I–IX cover Advent through Saturday in Whitsun Week. Choose a date in that period on Domus or select With God above."));
+            "Please choose a valid date on Domus or select With God above."));
           return;
         }
         source.textContent = "The Liturgical Year · Dom Guéranger · Vol. " + day.volume + " · " + date;

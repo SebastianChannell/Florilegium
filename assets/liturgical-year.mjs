@@ -1,4 +1,5 @@
-import { paschalDay } from "./paschal.mjs?v=2";
+import { afterPentecostDay } from "./after-pentecost.mjs";
+import { paschalDay } from "./paschal.mjs?v=3";
 import { penitentialDay } from "./lent.mjs?v=2";
 import { epiphanyDay } from "./epiphany.mjs?v=2";
 import { adventDay, adventText } from "./advent.mjs?v=1";
@@ -25,7 +26,7 @@ export function prayerDay(iso, hour = "morning") {
     return { volume: "II", commemoration: saints[day] || "" };
   }
   if ((month === 1 && day >= 6) || (month === 2 && day <= 2)) return epiphanyDay(date);
-  if (month >= 2 && month <= 6) return penitentialDay(date, hour) || paschalDay(date, hour);
+  if (month >= 2) return penitentialDay(date, hour) || paschalDay(date, hour) || afterPentecostDay(date, hour);
   if (month !== 1) return null;
   const entries = [
     "", "The Circumcision of Our Lord (p. 409)",
@@ -45,8 +46,9 @@ export function prayerDay(iso, hour = "morning") {
 export async function prayerText(hour, day) {
   if (day.volume === "I") return adventText(hour, day);
   // Volumes II and III share Chapter IV, pp. 34–50.
-  const folder = { IV: "septuagesima", V: "lent", VI: "passiontide", VII: "paschal", VIII: "paschal", IX: "paschal" }[day.volume] || "christmas";
+  const folder = { IV: "septuagesima", V: "lent", VI: "passiontide", VII: "paschal", VIII: "paschal", IX: "paschal", X: "after-pentecost", XI: "after-pentecost" }[day.volume] || "christmas";
   let text = await prayerFile(folder, hour, ":::parallel");
+  if (day.volume === "XI") text = volumeXIText(text);
   if (day.psalm && hour === "morning") {
     const psalm = await prayerFile(folder, "psalm-" + day.psalm, "## Psalm " + day.psalm + ".");
     text = text.replace("{{penitential-psalm}}", psalm.trim());
@@ -70,4 +72,16 @@ async function prayerFile(folder, name, marker) {
   const text = await response.text();
   if (!response.ok || !text.includes(marker)) throw new Error("Missing prayer text");
   return text;
+}
+
+// Chapter IV, pp. 13–29 in both editions. Preserve XI’s variant readings.
+function volumeXIText(text) {
+  return text.replace("divine Majesty", "Divine Majesty")
+    .replace("using, for this purpose,", "using for this,")
+    .replace("After this, you should recite the Creed, that is,", "After this you should recite the Creed, that is")
+    .replace("Prayer properly so called", "Prayer, properly so called")
+    .replace("enlightened, as to", "enlightened as to")
+    .replace("St. John viii.", "St. John, viii.")
+    .replace("our sober mind adore, thee", "our sober mind, adore thee")
+    .replace("An Indulgence of three hundred", "An indulgence of three hundred");
 }

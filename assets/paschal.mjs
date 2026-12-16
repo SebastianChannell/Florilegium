@@ -10,7 +10,7 @@ export function paschalDay(date, hour) {
   // VII, preface iii–iv and pp. 346, 350. Include Palm Sunday itself.
   const deferred = march25 >= -7 && march25 <= 7;
   if (offset < -14 || offset > 55) return null;
-  if (offset > (deferred ? 8 : 7)) return laterPaschalDay(date, offset);
+  if (offset > (deferred ? 8 : 7)) return laterPaschalDay(date, offset, hour);
   const notes = [];
   const volume = offset < 0 ? "VI" : "VII";
   let readingVolume = volume, commemoration = "";
@@ -47,7 +47,7 @@ export function paschalDay(date, hour) {
 
 // VIII, contents v–viii. IX, preface v, sends readers back to VIII
 // for saints where kept. These are reading references, not Office ranks.
-const proper = {
+export const proper = {
   "04-02": "St. Francis of Paula (p. 317)",
   "04-04": "St. Isidore (p. 321)",
   "04-05": "St. Vincent Ferrer (p. 327)",
@@ -89,7 +89,7 @@ const proper = {
   "05-31": "St. Petronilla (p. 697) and St. Angela de Merici (p. 699)"
 };
 
-const calendarNotes = {
+export const calendarNotes = {
   "04-14": "The 1954 calendar also lists St. Justin",
   "04-27": "The 1954 calendar lists St. Peter Canisius. Guéranger has no separate entry today",
   "04-28": "The 1954 calendar also lists St. Paul of the Cross",
@@ -128,10 +128,13 @@ const occasions = {
 const gifts = ["Fear (p. 339)", "Godliness (p. 362)", "Knowledge (p. 382)",
   "Fortitude (p. 395)", "Counsel (p. 413)", "Understanding (p. 428)", "Wisdom (p. 444)"];
 
-function laterPaschalDay(date, offset) {
+function laterPaschalDay(date, offset, hour) {
   const volume = offset < 35 ? "VIII" : "IX";
   const key = date.toISOString().slice(5, 10);
   const notes = [];
+  if (hour === "evening" && offset === 55) {
+    notes.push("The 1954 Office begins the Salve Regina at First Vespers of Trinity Sunday. These private prayers keep the Regina cœli through Whitsun Saturday and change on Sunday (X, pp. 22–23).");
+  }
   if (offset === 17 || offset === 21) {
     notes.push("Guéranger keeps the Patronage of St. Joseph on the third Sunday after Easter (VIII, p. 199). The 1954 calendar places the solemnity on the preceding Wednesday.");
   }

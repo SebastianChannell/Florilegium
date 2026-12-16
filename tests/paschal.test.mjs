@@ -14,7 +14,7 @@ for (let year = 2000; year < 2400; year++) {
     for (let i = -15; i <= 56; i++) {
       const date = iso(easter + i * day);
       const result = prayerDay(date, hour);
-      const expected = i < -14 ? "V" : i < 0 ? "VI" : i <= 7 || (transfer && i === 8) ? "VII" : i < 35 ? "VIII" : i <= 55 ? "IX" : undefined;
+      const expected = i < -14 ? "V" : i < 0 ? "VI" : i <= 7 || (transfer && i === 8) ? "VII" : i < 35 ? "VIII" : i <= 55 ? "IX" : "X";
       assert.equal(result?.volume, expected, date);
       if (!result || i < -14) continue;
       assert.equal(result.commemoration.includes("Seven Dolours"), i === -9);
@@ -53,7 +53,7 @@ for (const hour of hours) {
       assert.match(text,paschal ? /Ad regias Agni.*Regina cœli.*Regina sine labe.*Mane nobiscum/s :
         /Vexilla Regis.*Ave Regina.*Stabat Mater dolorosa.*Paradisi gloria.*Christus factus est/s);
       assert.equal(text.includes("Litany of the Blessed Virgin"),paschal);
-      assert.equal(text.includes("First Vespers"),date === "2027-04-04");
+      assert.equal(text.includes("First Vespers"),date === "2027-04-04" || date === "2038-06-19" || date === "2027-05-22");
     }
   }
 }
@@ -78,4 +78,4 @@ for (const date of ["2027-04-14","2027-04-18"]) {
 const night = date => prayerText("evening",prayerDay(date,"evening"));
 assert.match(await night("2027-05-06"),/Sancti Dei omnes.*Volume VIII · Where kept, St. John.*De profundis/s);
 assert.match(await night("2038-05-27"),/Magdalene de Pazzi.*1954.*Bede.*May 29/);
-assert.equal(prayerDay("2038-06-20"),null);
+assert.equal(prayerDay("2038-06-20").volume,"X");
