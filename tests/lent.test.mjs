@@ -13,7 +13,7 @@ for (let y = 2000; y < 2400; y++) {
   for (let i = 3; i <= 71; i++) {
     const date = new Date(Date.UTC(y,1,i));
     const am = prayerDay(iso(date),"morning"), pm = prayerDay(iso(date),"evening");
-    if (["VI","VII"].includes(am?.volume)) {
+    if (["VI","VII","VIII"].includes(am?.volume)) {
       assert.equal(pm.volume,am.volume);
       assert.ok(last);
       continue;

@@ -11,10 +11,10 @@ for (let year = 2000; year < 2400; year++) {
   const easter = septuagesima(year) + 63 * day;
   const transfer = iso(easter) <= year + "-04-01";
   for (const hour of hours) {
-    for (let i = -15; i <= 9; i++) {
+    for (let i = -15; i <= 56; i++) {
       const date = iso(easter + i * day);
       const result = prayerDay(date, hour);
-      const expected = i < -14 ? "V" : i < 0 ? "VI" : i <= 7 || (transfer && i === 8) ? "VII" : undefined;
+      const expected = i < -14 ? "V" : i < 0 ? "VI" : i <= 7 || (transfer && i === 8) ? "VII" : i < 35 ? "VIII" : i <= 55 ? "IX" : undefined;
       assert.equal(result?.volume, expected, date);
       if (!result || i < -14) continue;
       assert.equal(result.commemoration.includes("Seven Dolours"), i === -9);
@@ -28,11 +28,11 @@ assert.match(prayerDay("2027-03-18").commemoration,/Gabriel.*1954.*Cyril/);
 assert.match(prayerDay("2027-03-19").commemoration,/Seven Dolours.*Volume V.*Joseph/);
 assert.match(prayerDay("2027-03-25").notes[0],/defers/);
 assert.match(prayerDay("2027-04-05").commemoration,/Annunciation/);
-assert.equal(prayerDay("2026-04-13"),null);
+assert.equal(prayerDay("2026-04-13").volume,"VIII");
 assert.equal(prayerDay("2038-05-02").volume,"VII");
 assert.equal(prayerDay("2285-03-08").volume,"VI");
 for (const hour of hours) {
-  for (const date of ["2027-03-14","2027-03-19","2027-03-25","2027-03-27","2027-03-28","2027-04-04","2027-04-05"]) {
+  for (const date of ["2027-03-14","2027-03-19","2027-03-25","2027-03-27","2027-03-28","2027-04-04","2027-04-05","2027-04-06","2027-04-18","2027-05-01","2027-05-02","2027-05-06","2027-05-16","2027-05-22","2038-06-19"]) {
     const paschal = date >= "2027-03-28";
     const text = await prayerText(hour, prayerDay(date, hour));
     assert.doesNotMatch(text,/\{\{|undefined|^:[a-z]|\*,\s*,/m);
@@ -57,3 +57,25 @@ for (const hour of hours) {
     }
   }
 }
+
+for (const [date, pattern] of [
+  ["2026-04-13", /VIII · Proper of the Time .*113/],
+  ["2027-04-18", /Patronage of St. Joseph .*199/],
+  ["2027-05-01", /VIII · Proper of the Time .*305/],
+  ["2027-05-02", /IX · Fifth Sunday after Easter .*113/],
+  ["2027-05-03", /Rogation Monday .*130/],
+  ["2027-05-04", /Rogation Tuesday .*152/],
+  ["2027-05-05", /Ascension Eve .*158/],
+  ["2027-05-06", /Ascension of Our Lord .*167.*Volume VIII · St. John/],
+  ["2027-05-13", /Octave of the Ascension .*244/],
+  ["2027-05-15", /Vigil of Pentecost .*266/],
+  ["2027-05-16", /Whit Sunday .*277.*Gift of Fear/],
+  ["2038-06-19", /Whitsun Week .*433.*Wisdom .*444/]
+]) assert.match(await prayerText("morning", prayerDay(date)),pattern);
+for (const date of ["2027-04-14","2027-04-18"]) {
+  assert.match(prayerDay(date).notes.join(" "),/Patronage.*1954.*Wednesday/);
+}
+const night = date => prayerText("evening",prayerDay(date,"evening"));
+assert.match(await night("2027-05-06"),/Sancti Dei omnes.*Volume VIII · Where kept, St. John.*De profundis/s);
+assert.match(await night("2038-05-27"),/Magdalene de Pazzi.*1954.*Bede.*May 29/);
+assert.equal(prayerDay("2038-06-20"),null);

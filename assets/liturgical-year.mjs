@@ -1,4 +1,4 @@
-import { paschalDay } from "./paschal.mjs?v=1";
+import { paschalDay } from "./paschal.mjs?v=2";
 import { penitentialDay } from "./lent.mjs?v=2";
 import { epiphanyDay } from "./epiphany.mjs?v=2";
 import { adventDay, adventText } from "./advent.mjs?v=1";
@@ -25,7 +25,7 @@ export function prayerDay(iso, hour = "morning") {
     return { volume: "II", commemoration: saints[day] || "" };
   }
   if ((month === 1 && day >= 6) || (month === 2 && day <= 2)) return epiphanyDay(date);
-  if (month >= 2 && month <= 5) return penitentialDay(date, hour) || paschalDay(date, hour);
+  if (month >= 2 && month <= 6) return penitentialDay(date, hour) || paschalDay(date, hour);
   if (month !== 1) return null;
   const entries = [
     "", "The Circumcision of Our Lord (p. 409)",
@@ -45,7 +45,7 @@ export function prayerDay(iso, hour = "morning") {
 export async function prayerText(hour, day) {
   if (day.volume === "I") return adventText(hour, day);
   // Volumes II and III share Chapter IV, pp. 34–50.
-  const folder = { IV: "septuagesima", V: "lent", VI: "passiontide", VII: "paschal" }[day.volume] || "christmas";
+  const folder = { IV: "septuagesima", V: "lent", VI: "passiontide", VII: "paschal", VIII: "paschal", IX: "paschal" }[day.volume] || "christmas";
   let text = await prayerFile(folder, hour, ":::parallel");
   if (day.psalm && hour === "morning") {
     const psalm = await prayerFile(folder, "psalm-" + day.psalm, "## Psalm " + day.psalm + ".");
@@ -53,6 +53,7 @@ export async function prayerText(hour, day) {
   }
   text = text.replace("{{commemoration}}", day.commemoration
     ? "> Volume " + (day.readingVolume || day.volume) + " · " + day.commemoration + "." : "");
+  if (day.reading && hour === "morning") text += "\n\n> " + day.reading;
   if (day.notes?.length) text = "> " + day.notes.join(" ") + "\n\n" + text;
   if (day.concludingPrayer && hour === "evening") {
     text += "\n\n" + await prayerFile("christmas", "conclusion", "## Concluding Prayer.");
