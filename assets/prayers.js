@@ -135,7 +135,7 @@ for(const section of sections) {
       body.replaceChildren(node("p","prayer-note","Loading prayers…"));
       let text;
       if (year) {
-        const { prayerDay, prayerText } = await import("./liturgical-year.mjs?v=7");
+        const { prayerDay, prayerText } = await import("./liturgical-year.mjs?v=8");
         if (current !== request) return;
         const day = prayerDay(date, hour);
         if (!day) {

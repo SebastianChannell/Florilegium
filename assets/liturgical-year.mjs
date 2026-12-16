@@ -1,3 +1,4 @@
+import { withAutumnSaints } from "./autumn-saints.mjs";
 import { withSummerSaints } from "./summer-saints.mjs";
 import { afterPentecostDay } from "./after-pentecost.mjs";
 import { paschalDay } from "./paschal.mjs?v=3";
@@ -11,7 +12,7 @@ export function prayerDay(iso, hour = "morning") {
   const date = new Date(iso + "T00:00:00Z");
   if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== iso) return null;
   const advent = adventDay(iso);
-  if (advent) return { volume: "I", ...advent };
+  if (advent) return withAutumnSaints({ volume: "I", ...advent }, date, hour);
   const month = date.getUTCMonth() + 1;
   const day = date.getUTCDate();
   const sunday = date.getUTCDay() === 0;
@@ -29,7 +30,7 @@ export function prayerDay(iso, hour = "morning") {
   if ((month === 1 && day >= 6) || (month === 2 && day <= 2)) return epiphanyDay(date);
   if (month >= 2) {
     const season = penitentialDay(date, hour) || paschalDay(date, hour) || afterPentecostDay(date, hour);
-    return withSummerSaints(season, date, hour);
+    return withAutumnSaints(withSummerSaints(season, date, hour), date, hour);
   }
   if (month !== 1) return null;
   const entries = [
@@ -48,7 +49,10 @@ export function prayerDay(iso, hour = "morning") {
 }
 
 export async function prayerText(hour, day) {
-  if (day.volume === "I") return adventText(hour, day);
+  if (day.volume === "I") {
+    const text = await adventText(hour, day);
+    return hour === "morning" && day.reading ? text + "\n\n> " + day.reading : text;
+  }
   // Volumes II and III share Chapter IV, pp. 34–50.
   const folder = { IV: "septuagesima", V: "lent", VI: "passiontide", VII: "paschal", VIII: "paschal", IX: "paschal", X: "after-pentecost", XI: "after-pentecost" }[day.volume] || "christmas";
   let text = await prayerFile(folder, hour, ":::parallel");
