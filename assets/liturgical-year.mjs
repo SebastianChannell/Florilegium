@@ -1,3 +1,4 @@
+import { withSummerSaints } from "./summer-saints.mjs";
 import { afterPentecostDay } from "./after-pentecost.mjs";
 import { paschalDay } from "./paschal.mjs?v=3";
 import { penitentialDay } from "./lent.mjs?v=2";
@@ -26,7 +27,10 @@ export function prayerDay(iso, hour = "morning") {
     return { volume: "II", commemoration: saints[day] || "" };
   }
   if ((month === 1 && day >= 6) || (month === 2 && day <= 2)) return epiphanyDay(date);
-  if (month >= 2) return penitentialDay(date, hour) || paschalDay(date, hour) || afterPentecostDay(date, hour);
+  if (month >= 2) {
+    const season = penitentialDay(date, hour) || paschalDay(date, hour) || afterPentecostDay(date, hour);
+    return withSummerSaints(season, date, hour);
+  }
   if (month !== 1) return null;
   const entries = [
     "", "The Circumcision of Our Lord (p. 409)",
